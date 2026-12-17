@@ -65,7 +65,10 @@ mvn spring-boot:run
   `id`, `projectTitle`, `description`, `githubUrl`, `owner` (`DeveloperSummaryDTO`: `id`, `name`, `email`), `techStack` (`List<String>`), `members` (`List<ProjectMemberSummaryDTO>`: `developerId`, `developerName`, `role`, `joinedAt`), `createdAt`.
 - **PATCH Semantics:** Omitted or `null` fields in `PATCH` requests are treated as unchanged and leave existing entity values intact. Passing `[]` for `skills`, `techStack`, or `members` replaces/clears that collection.
 
-## Verification Checklist Performed
+## Postman Collection & Verification Checklist
+Import [`DevConnect_Lab01.postman_collection.json`](./DevConnect_Lab01.postman_collection.json) into Postman (`baseUrl = http://localhost:8080`).
+
+Checks performed:
 1. Compiled and ran `mvn test` (`DevConnectApplicationTests#contextLoads` passed against PostgreSQL 19).
 2. Verified `POST` create, `GET` list, `GET` by ID, `PUT` full update, `PATCH` partial update (confirming untouched fields remained unchanged), and duplicate/unknown-ID error statuses (`409` / `404`) for both Developers and Projects.
 3. Verified matching and nonmatching skill searches for both modules, plus `GET /api/v1/projects/developers/{id}` for both owner and enrolled-member relationships.
